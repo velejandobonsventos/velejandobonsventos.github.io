@@ -553,15 +553,24 @@ body.mode-night .bsl-arrow {
   color: var(--aqua);
 }
 
+.cta-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
 .cta-wa {
-  display: block;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   text-decoration: none;
   background: var(--coral);
   color: #fff;
   font-weight: 700;
-  font-size: 13.5px;
-  padding: 13px 16px;
+  font-size: 13px;
+  padding: 12px 14px;
   border-radius: 13px;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
@@ -569,6 +578,25 @@ body.mode-night .bsl-arrow {
 .cta-wa:hover {
   transform: translateY(-1px);
   filter: brightness(1.05);
+}
+
+.cta-ig {
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cta-ig:hover {
+  transform: translateY(-1px);
+  border-color: var(--coral);
+  color: var(--coral);
 }
 
 .credits {
