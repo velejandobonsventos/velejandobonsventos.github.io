@@ -16,18 +16,20 @@
       <header class="brand">
         <img src="assets/logo_bons_ventos.png" alt="Bons Ventos" class="brand-logo logo-day" />
         <img src="assets/logo_bons_ventos_noite.png" alt="Bons Ventos" class="brand-logo logo-night" />
-        <p class="place">Lagoa da Conceição · Floripa</p>
+        <p class="place" data-i18n="place">Lagoa da Conceição · Floripa</p>
       </header>
+
+      <div class="lang-switch" aria-label="Idioma"></div>
 
       <!-- Seletor simples Dia / Noite -->
       <nav class="modes" aria-label="Ambiente">
         <button class="mode-btn active" data-mode="day">
           <span class="mode-icon">☀️</span>
-          <span>Dia</span>
+          <span data-i18n="day">Dia</span>
         </button>
         <button class="mode-btn" data-mode="night">
           <span class="mode-icon">🌙</span>
-          <span>Noite</span>
+          <span data-i18n="night">Noite</span>
         </button>
       </nav>
 
@@ -35,7 +37,7 @@
       <section class="weather-card">
         <div class="status-badge" id="sailStatus">
           <span class="status-dot"></span>
-          <span id="sailStatusText">Conferindo o vento...</span>
+          <span id="sailStatusText" data-i18n="checkingWind">Conferindo o vento...</span>
         </div>
 
         <div class="wind-hero">
@@ -66,15 +68,15 @@
 
         <div class="mini-stats">
           <div class="mini-stat">
-            <span class="ms-lbl">Temp.</span>
+            <span class="ms-lbl" data-i18n="temp">Temp.</span>
             <span class="ms-val" id="tempVal">--°C</span>
           </div>
           <div class="mini-stat" id="midStat">
-            <span class="ms-lbl" id="midStatLbl">UV</span>
+            <span class="ms-lbl" id="midStatLbl" data-i18n="uv">UV</span>
             <span class="ms-val" id="midStatVal">--</span>
           </div>
           <div class="mini-stat">
-            <span class="ms-lbl">Pôr do sol</span>
+            <span class="ms-lbl" data-i18n="sunset">Pôr do sol</span>
             <span class="ms-val" id="sunsetVal">--:--</span>
           </div>
         </div>
@@ -82,33 +84,36 @@
         <p class="local-tip" id="localTip">Acompanhando direção do vento na Lagoa...</p>
 
         <div class="hourly-wrap">
-          <div class="hourly-title" id="hourlyTitle">Horários de dia</div>
+          <div class="hourly-title" id="hourlyTitle" data-i18n="dayHours">Horários de dia</div>
           <div class="hourly-strip" id="hourlyStrip">
             <div class="hour-item muted">Carregando...</div>
           </div>
         </div>
 
         <div class="ext-links">
-          <a href="https://www.windguru.cz/int/index.php?sc=48628" target="_blank" rel="noopener" class="wg-link">
+          <a href="https://www.windguru.cz/int/index.php?sc=48628" target="_blank" rel="noopener" class="wg-link" data-i18n="windguru">
             Windguru ↗
           </a>
           <span class="ext-sep">·</span>
-          <a href="https://balneabilidade.ima.sc.gov.br/" target="_blank" rel="noopener" class="wg-link">
+          <a href="https://balneabilidade.ima.sc.gov.br/" target="_blank" rel="noopener" class="wg-link" data-i18n="ima">
             Balneabilidade (IMA) ↗
           </a>
         </div>
       </section>
 
       <div class="panel-footer">
-        <a href="blog.html" class="blog-sidebar-link">
-          <span class="bsl-copy">
-            <strong>Diário de Bordo · Blog</strong>
-            <small>Dicas de vento, aulas e Lagoa</small>
-          </span>
-          <span class="bsl-arrow">→</span>
-        </a>
+        <div class="side-mini-nav">
+          <a href="aulas.html" class="mini-nav-link">
+            <span>⛵</span>
+            <span data-i18n="navClasses">Aulas &amp; Passeios</span>
+          </a>
+          <a href="blog.html" class="mini-nav-link">
+            <span>📖</span>
+            <span data-i18n="navBlog">Blog</span>
+          </a>
+        </div>
         <div class="cta-row">
-          <a href="https://wa.me/5521995133446?text=Ol%C3%A1!%20Vi%20as%20condi%C3%A7%C3%B5es%20da%20Lagoa%20no%20site%20e%20gostaria%20de%20agendar%20uma%20aula%20ou%20passeio." target="_blank" rel="noopener" class="cta-wa">
+          <a href="https://wa.me/5521995133446?text=Ol%C3%A1!%20Vi%20as%20condi%C3%A7%C3%B5es%20da%20Lagoa%20no%20site%20e%20gostaria%20de%20agendar%20uma%20aula%20ou%20passeio." data-i18n-wa="waMsgHome" target="_blank" rel="noopener" class="cta-wa" data-i18n="ctaBook">
             Agendar aula ou passeio
           </a>
           <a href="https://www.instagram.com/velejandobonsventos/" target="_blank" rel="noopener" class="cta-ig" aria-label="Instagram @velejandobonsventos" title="@velejandobonsventos no Instagram">
@@ -130,7 +135,7 @@
       <div class="map-actions">
         <a href="https://maaxcam.com.br/camera/rendeiras---lagoa-da-conceicao" target="_blank" rel="noopener" class="cam-pill" title="Abrir câmera ao vivo das Rendeiras — Lagoa da Conceição (Maaxcam)">
           <span class="cam-dot"></span>
-          <span>Lagoa ao vivo ↗</span>
+          <span data-i18n="liveCam">Lagoa ao vivo ↗</span>
         </a>
         <button class="radar-toggle active" id="waterToggle" type="button" title="Mostrar ou ocultar pontos de balneabilidade (IMA)">
           <span class="water-dot"></span>
@@ -138,27 +143,28 @@
         </button>
         <button class="radar-toggle" id="radarToggle" type="button" title="Mostrar ou ocultar radar de chuva ao vivo">
           <span class="radar-dot"></span>
-          <span>Radar de chuva</span>
+          <span data-i18n="radarBtn">Radar de chuva</span>
         </button>
       </div>
 
       <!-- Legenda minimalista Raso -> Fundo + balneabilidade -->
       <div class="depth-bar" aria-hidden="true">
         <div class="depth-labels">
-          <span>Raso</span>
-          <span>Fundo (~8 m)</span>
+          <span data-i18n="shallow">Raso</span>
+          <span data-i18n="deep">Fundo (~8 m)</span>
         </div>
         <div class="depth-gradient"></div>
         <div class="water-legend" id="waterLegend">
-          <span><i class="wl-dot wl-ok"></i>Próprio</span>
-          <span><i class="wl-dot wl-bad"></i>Impróprio</span>
-          <span><i class="wl-dot wl-off"></i>Suspenso</span>
+          <span><i class="wl-dot wl-ok"></i><em data-i18n="proper" style="font-style:normal">Próprio</em></span>
+          <span><i class="wl-dot wl-bad"></i><em data-i18n="improper" style="font-style:normal">Impróprio</em></span>
+          <span><i class="wl-dot wl-off"></i><em data-i18n="suspended" style="font-style:normal">Suspenso</em></span>
         </div>
       </div>
     </main>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/i18n.js"></script>
   <script src="data/layers.js"></script>
   <script src="data/night_bounds.js"></script>
   <script src="data/balneabilidade.js"></script>

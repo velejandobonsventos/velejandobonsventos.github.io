@@ -16,31 +16,23 @@
       <a href="index.html" class="brand" style="text-decoration:none;color:inherit;">
         <img src="assets/logo_bons_ventos.png" alt="Bons Ventos" class="brand-logo logo-day" />
         <img src="assets/logo_bons_ventos_noite.png" alt="Bons Ventos" class="brand-logo logo-night" />
-        <p class="place">Lagoa da Conceição · Floripa</p>
+        <p class="place" data-i18n="place">Lagoa da Conceição · Floripa</p>
       </a>
 
-      <nav class="modes" aria-label="Tema">
-        <button class="mode-btn active" data-mode="day" type="button">
-          <span class="mode-icon">☀️</span>
-          <span>Dia</span>
-        </button>
-        <button class="mode-btn" data-mode="night" type="button">
-          <span class="mode-icon">🌙</span>
-          <span>Noite</span>
-        </button>
-      </nav>
+      <div class="lang-switch" aria-label="Idioma"></div>
 
       <nav class="side-nav" aria-label="Navegação">
-        <a href="index.html" class="side-link">← Mapa ao vivo</a>
-        <a href="blog.html" class="side-link active">Diário de Bordo · Blog</a>
+        <a href="index.html" class="side-link" data-i18n="navMap">← Mapa ao vivo</a>
+        <a href="aulas.html" class="side-link" data-i18n="navClasses">Aulas &amp; Passeios</a>
+        <a href="blog.html" class="side-link active" data-i18n="navBlog">Blog</a>
       </nav>
 
-      <div class="side-section-label">Categorias</div>
+      <div class="side-section-label" data-i18n="categoriesLabel">Categorias</div>
       <div class="cat-list" id="catList"></div>
 
       <div class="panel-footer">
         <div class="cta-row">
-          <a href="https://wa.me/5521995133446?text=Ol%C3%A1!%20Estava%20lendo%20o%20blog%20da%20Bons%20Ventos%20e%20gostaria%20de%20agendar%20uma%20aula%20ou%20passeio." target="_blank" rel="noopener" class="cta-wa">
+          <a href="https://wa.me/5521995133446" data-i18n-wa="waMsgBlog" target="_blank" rel="noopener" class="cta-wa" data-i18n="ctaBook">
             Agendar aula ou passeio
           </a>
           <a href="https://www.instagram.com/velejandobonsventos/" target="_blank" rel="noopener" class="cta-ig" aria-label="Instagram @velejandobonsventos" title="@velejandobonsventos no Instagram">
@@ -56,9 +48,9 @@
 
     <main class="blog-main">
       <header class="blog-hero">
-        <span class="blog-kicker">Diário de Bordo</span>
-        <h1>Histórias, vento e dicas da Lagoa</h1>
-        <p>
+        <span class="blog-kicker" data-i18n="blogKicker">Diário de Bordo</span>
+        <h1 data-i18n="blogTitle">Histórias, vento e dicas da Lagoa</h1>
+        <p data-i18n="blogLead">
           Guias rápidos feitos para quem quer aprender a velejar, aproveitar melhor o passeio e conhecer os segredos da Lagoa da Conceição.
         </p>
       </header>
@@ -67,6 +59,7 @@
     </main>
   </div>
 
+  <script src="data/i18n.js"></script>
   <script src="data/blog_posts.js"></script>
   <script src="blog.js"></script>
 </body>

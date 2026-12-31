@@ -58,35 +58,11 @@
     </svg>`;
   }
 
-  // Theme sync across index.html, blog.html, post.html
-  function applyTheme(mode) {
-    const isNight = mode === "night";
-    document.body.classList.toggle("mode-night", isNight);
-    document.querySelectorAll(".mode-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.mode === mode);
-    });
-    try {
-      localStorage.setItem("bv_theme", mode);
-    } catch {}
-  }
-
-  const savedTheme = (() => {
-    try {
-      return localStorage.getItem("bv_theme") || "day";
-    } catch {
-      return "day";
-    }
-  })();
-  applyTheme(savedTheme);
-
-  document.querySelectorAll(".mode-btn").forEach((btn) => {
-    btn.addEventListener("click", () => applyTheme(btn.dataset.mode));
-  });
-
   const posts = window.BLOG_POSTS || [];
 
   // Card HTML builder
   function renderCard(post, featured = false) {
+    const readMore = window.BV_I18N ? window.BV_I18N.t("readMore") : "Ler artigo →";
     return `
       <a class="post-card ${featured ? "featured" : ""}" href="post.html?slug=${encodeURIComponent(post.slug)}">
         <div class="post-cover">${coverSVG(post.cover)}</div>
@@ -100,7 +76,7 @@
           </div>
           <h2>${post.title}</h2>
           <p>${post.excerpt}</p>
-          <span class="post-read-more">Ler artigo →</span>
+          <span class="post-read-more">${readMore}</span>
         </div>
       </a>
     `;
@@ -124,24 +100,29 @@
         .join("");
     }
 
-    catList.innerHTML = categories
-      .map(
-        (c) =>
-          `<button class="cat-chip ${c === activeCat ? "active" : ""}" type="button" data-cat="${c}">${c}</button>`
-      )
-      .join("");
-
-    catList.querySelectorAll(".cat-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCat = btn.dataset.cat;
-        catList.querySelectorAll(".cat-chip").forEach((b) =>
-          b.classList.toggle("active", b.dataset.cat === activeCat)
-        );
-        renderList();
+    function renderCats() {
+      const allLabel = window.BV_I18N ? window.BV_I18N.t("catAll") : "Todos";
+      catList.innerHTML = categories
+        .map(
+          (c) =>
+            `<button class="cat-chip ${c === activeCat ? "active" : ""}" type="button" data-cat="${c}">${c === "Todos" ? allLabel : c}</button>`
+        )
+        .join("");
+      catList.querySelectorAll(".cat-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderCats();
+          renderList();
+        });
       });
-    });
+    }
 
+    renderCats();
     renderList();
+    window.addEventListener("bv:langchange", () => {
+      renderCats();
+      renderList();
+    });
   }
 
   // post.html rendering

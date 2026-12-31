@@ -134,11 +134,14 @@
   const imaGroup = L.layerGroup().addTo(map);
   const imaData = window.IMA_BALNEABILIDADE;
   const imaMarkers = [];
-
-  if (imaData?.pontos?.length) {
+  function renderImaPoints() {
+    imaGroup.clearLayers();
+    imaMarkers.length = 0;
+    if (!imaData?.pontos?.length) return;
+    const dict = window.BV_I18N ? window.BV_I18N.dict[window.BV_I18N.getLang()] : null;
     const r = imaData.resumo;
     const lblBtn = document.getElementById("waterToggleLabel");
-    if (lblBtn && r) lblBtn.textContent = `Água · ${r.proprios}/${r.total_ativos}`;
+    if (lblBtn && r) lblBtn.textContent = `${dict ? dict.waterPill : "Água"} · ${r.proprios}/${r.total_ativos}`;
 
     imaData.pontos.forEach((pt) => {
       const col =
@@ -149,6 +152,8 @@
         pt.condicao === "IMPRÓPRIO" ? "ima-bad" : "ima-off";
       const d = (pt.ultima_coleta || "").split("-");
       const dt = d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : pt.ultima_coleta || "";
+      const condLbl = dict?.condLabels?.[pt.condicao] || pt.condicao;
+      const sampleLbl = dict ? dict.coleta : "Coleta";
 
       const marker = L.circleMarker([pt.lat, pt.lon], {
         radius: 6,
@@ -157,13 +162,14 @@
         weight: 1.8,
         fillOpacity: 0.95,
       }).bindTooltip(
-        `<span class="ima-st ${cls}">${pt.condicao}</span> · <strong>${pt.ponto}</strong><br>${pt.local}<br><small>Coleta: ${dt} · IMA/SC</small>`,
+        `<span class="ima-st ${cls}">${condLbl}</span> · <strong>${pt.ponto}</strong><br>${pt.local}<br><small>${sampleLbl}: ${dt} · IMA/SC</small>`,
         { className: "ima-tip", direction: "top", offset: [0, -6] }
       );
       marker.addTo(imaGroup);
       imaMarkers.push(marker);
     });
   }
+  renderImaPoints();
 
   document.getElementById("waterToggle").addEventListener("click", () => {
     waterVisible = !waterVisible;
@@ -245,20 +251,22 @@
   }
 
   function updateMidStat() {
+    const dict = window.BV_I18N.dict[window.BV_I18N.getLang()];
     const lbl = document.getElementById("midStatLbl");
     const val = document.getElementById("midStatVal");
     if (currentMode === "night") {
       const m = getMoonInfo(new Date());
-      lbl.textContent = "Lua";
-      val.innerHTML = `${m.emoji} ${m.label}<br><span style="font-size:10px;opacity:0.78">${m.illum}% iluminada</span>`;
+      lbl.textContent = dict.moon;
+      const mName = dict.moonNames[m.label] || m.label;
+      val.innerHTML = `${m.emoji} ${mName}<br><span style="font-size:10px;opacity:0.78">${m.illum}% ${dict.illum}</span>`;
       val.style.fontSize = "11px";
     } else {
-      lbl.textContent = "UV";
+      lbl.textContent = dict.uv;
       val.style.fontSize = "13px";
       const uv = lastWeatherData?.current?.uv_index;
       if (uv !== undefined && uv !== null) {
         const u = Math.round(uv);
-        const tag = u >= 8 ? "alto" : u >= 3 ? "mod." : "baixo";
+        const tag = u >= 8 ? dict.uvHigh : u >= 3 ? dict.uvMod : dict.uvLow;
         val.textContent = `${u} (${tag})`;
       } else {
         val.textContent = "--";
@@ -267,17 +275,12 @@
   }
 
   function getLocalWindTip(deg) {
+    const dict = window.BV_I18N.dict[window.BV_I18N.getLang()];
     const d = ((deg % 360) + 360) % 360;
-    if (d >= 335 || d <= 60) {
-      return "Vento de N/NE — clássico da Lagoa, costuma deixar a margem oeste mais protegida.";
-    }
-    if (d > 60 && d <= 145) {
-      return "Vento de L/SE — entra mais aberto pelo centro da Lagoa.";
-    }
-    if (d > 145 && d <= 240) {
-      return "Vento de S/SO — típico de frente fria, pode trazer rajadas mais fortes.";
-    }
-    return "Vento de O/NO — passa pelos morros e costuma entrar mais rajado.";
+    if (d >= 335 || d <= 60) return dict.tipNNE;
+    if (d > 60 && d <= 145) return dict.tipLSE;
+    if (d > 145 && d <= 240) return dict.tipSSO;
+    return dict.tipONO;
   }
 
   // Optional live rain radar overlay (RainViewer, free, no API key)
@@ -328,33 +331,61 @@
 
   // Live weather (Open-Meteo — GFS/ECMWF/ICON base models)
   function degToCardinal(deg) {
-    const d = ["N", "NNE", "NE", "ENE", "L", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
+    const d = window.BV_I18N.dict[window.BV_I18N.getLang()].dirs;
     return d[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
   }
 
   function updateStatus(spd, gst, rain) {
+    const dict = window.BV_I18N.dict[window.BV_I18N.getLang()];
     const el = document.getElementById("sailStatus");
     const txt = document.getElementById("sailStatusText");
     el.className = "status-badge";
     if (gst >= 24 || spd >= 22) {
       el.classList.add("warn");
-      txt.textContent = "Vento forte — consulte antes de sair";
+      txt.textContent = dict.statusStrong;
     } else if (rain >= 70) {
       el.classList.add("warn");
-      txt.textContent = "Chance alta de chuva hoje";
+      txt.textContent = dict.statusRain;
     } else if (spd < 5) {
       el.classList.add("calm");
-      txt.textContent = "Mar liso — passeio bem tranquilo";
+      txt.textContent = dict.statusCalm;
     } else if (spd <= 14) {
       el.classList.add("ok");
-      txt.textContent = "Ótimo dia para velejar";
+      txt.textContent = dict.statusGreat;
     } else {
       el.classList.add("active-wind");
-      txt.textContent = "Vento firme — velejo emocionante";
+      txt.textContent = dict.statusActive;
     }
   }
 
+  function refreshWeatherLabels() {
+    if (!lastWeatherData) return;
+    const dict = window.BV_I18N.dict[window.BV_I18N.getLang()];
+    const cur = lastWeatherData.current;
+    const spd = Math.round(cur.wind_speed_10m);
+    const gst = Math.round(cur.wind_gusts_10m);
+    const dir = Math.round(cur.wind_direction_10m);
+    const nowH = cur.time.slice(0, 13);
+    let idx = lastWeatherData.hourly.time.findIndex((t) => t.startsWith(nowH));
+    if (idx < 0) idx = 0;
+    const rain = lastWeatherData.hourly.precipitation_probability[idx] ?? 0;
+
+    document.getElementById("windDir").textContent = `${dict.windFrom} ${degToCardinal(dir)}`;
+    document.getElementById("windGust").textContent = `${dict.gusts}: ${gst} kt`;
+    document.getElementById("localTip").textContent = getLocalWindTip(dir);
+    updateStatus(spd, gst, rain);
+    updateMidStat();
+    renderHourlyForMode();
+  }
+
+  window.addEventListener("bv:langchange", () => {
+    renderImaPoints();
+    refreshWeatherLabels();
+    updateMidStat();
+  });
+
   function renderHourlyForMode() {
+    const dict = window.BV_I18N.dict[window.BV_I18N.getLang()];
     const titleEl = document.getElementById("hourlyTitle");
     const strip = document.getElementById("hourlyStrip");
     if (!lastWeatherData) return;
@@ -371,7 +402,7 @@
       // Daytime hours: sunrise..sunset (use tomorrow's day window if today's daylight has already ended!)
       const dayOffset = nowHour >= sunsetH ? 1 : 0;
       const targetDay = (lastWeatherData.daily?.sunrise?.[dayOffset] || times[0]).slice(0, 10);
-      titleEl.textContent = dayOffset === 1 ? "Horários de dia (amanhã)" : "Horários de dia";
+      titleEl.textContent = dayOffset === 1 ? dict.dayHoursTomorrow : dict.dayHours;
       const candidates = [];
       for (let i = 0; i < times.length; i++) {
         if (times[i].slice(0, 10) !== targetDay) continue;
@@ -388,7 +419,7 @@
       // Nighttime hours: tonight from sunset through early morning
       const tonightDate = (lastWeatherData.daily?.sunset?.[0] || times[0]).slice(0, 10);
       const tomorrowDate = (lastWeatherData.daily?.sunrise?.[1] || times[times.length - 1]).slice(0, 10);
-      titleEl.textContent = "Horários da noite";
+      titleEl.textContent = dict.nightHours;
       const candidates = [];
       for (let i = 0; i < times.length; i++) {
         const d = times[i].slice(0, 10);
@@ -439,21 +470,17 @@
       windState = { speedKn: cur.wind_speed_10m, dirFromDeg: dir };
 
       document.getElementById("windSpeed").textContent = spd;
-      document.getElementById("windDir").textContent = `Vento de ${degToCardinal(dir)}`;
-      document.getElementById("windGust").textContent = `Rajadas: ${gst} kt`;
       document.getElementById("tempVal").textContent = `${tmp}°C`;
-      document.getElementById("localTip").textContent = getLocalWindTip(dir);
       if (data.daily?.sunset?.[0]) {
         document.getElementById("sunsetVal").textContent = data.daily.sunset[0].slice(11, 16);
       }
 
       document.getElementById("windArrowGroup").setAttribute("transform", `rotate(${(dir + 180) % 360} 50 50)`);
-      updateStatus(spd, gst, rain);
-      updateMidStat();
-      renderHourlyForMode();
+      refreshWeatherLabels();
     } catch {
-      document.getElementById("sailStatusText").textContent = "Previsão indisponível agora";
-      document.getElementById("hourlyStrip").innerHTML = `<div class="hour-item muted">Sem conexão</div>`;
+      const dict = window.BV_I18N.dict[window.BV_I18N.getLang()];
+      document.getElementById("sailStatusText").textContent = dict.windUnavailable;
+      document.getElementById("hourlyStrip").innerHTML = `<div class="hour-item muted">${dict.offline}</div>`;
     }
   }
   loadWeather();
