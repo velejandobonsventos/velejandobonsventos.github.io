@@ -217,6 +217,9 @@
       color: mode === "night" ? "#5EC2CE" : "#12344D",
       weight: 0.9,
     });
+    try {
+      localStorage.setItem("bv_theme", mode);
+    } catch {}
     updateMidStat();
     renderHourlyForMode();
   }
@@ -315,6 +318,13 @@
   document.querySelectorAll(".mode-btn").forEach((btn) => {
     btn.addEventListener("click", () => setMode(btn.dataset.mode));
   });
+
+  // Restore saved theme if user toggled Dia/Noite inside the Blog
+  try {
+    if (localStorage.getItem("bv_theme") === "night") {
+      setMode("night");
+    }
+  } catch {}
 
   // Live weather (Open-Meteo — GFS/ECMWF/ICON base models)
   function degToCardinal(deg) {

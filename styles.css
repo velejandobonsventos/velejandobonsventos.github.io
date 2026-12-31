@@ -72,7 +72,7 @@ html, body {
 }
 
 .brand-logo {
-  height: 118px;
+  height: 102px;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -141,10 +141,10 @@ body.mode-night .mode-btn.active {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 16px;
+  padding: 13px 14px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .status-badge {
@@ -505,7 +505,52 @@ body.mode-night .ima-tip .ima-bad { color: #ff9c90; }
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
+}
+
+.blog-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+
+.blog-sidebar-link:hover {
+  border-color: var(--turquoise);
+  transform: translateY(-1px);
+}
+
+.bsl-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bsl-copy strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bsl-copy small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.bsl-arrow {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--turquoise);
+}
+
+body.mode-night .bsl-arrow {
+  color: var(--aqua);
 }
 
 .cta-wa {
