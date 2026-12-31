@@ -686,12 +686,14 @@ body.mode-night .aula-price {
   }
   .side-nav {
     flex-direction: row;
+    flex-wrap: wrap;
   }
   .side-link {
-    flex: 1;
+    flex: 1 1 auto;
     justify-content: center;
     padding: 9px 10px;
-    font-size: 12.5px;
+    font-size: 12px;
+    white-space: nowrap;
   }
   .blog-main {
     padding: 24px 16px 40px;
